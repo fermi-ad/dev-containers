@@ -3,11 +3,11 @@ set -euo pipefail
 
 # Tool versions and upstream verification pins. Update these values together
 # when intentionally refreshing the development toolchain.
-JQ_PACKAGE_VERSION=1.6-19.el9_8.2
-SOCAT_PACKAGE_VERSION=1.7.4.1-8.el9
+JQ_PACKAGE_VERSION=1.6-21.el9_9
+SOCAT_PACKAGE_VERSION=1.7.4.1-10.el9_9
 DOCKER_KEY_FINGERPRINT=060A61C51B558A7F742B77AAC52FEB6B621E9F35
-DOCKER_CLI_PACKAGE_VERSION=29.9.1-1.el9
-DOCKER_BUILDX_PACKAGE_VERSION=0.38.0-1.el9
+DOCKER_CLI_PACKAGE_VERSION=29.10.1-1.el9
+DOCKER_BUILDX_PACKAGE_VERSION=0.39.1-1.el9
 SHELLCHECK_VERSION=0.11.0
 SHELLCHECK_SHA256_X86_64=b7af85e41cc99489dcc21d66c6d5f3685138f06d34651e6d34b42ec6d54fe6f6
 SHELLCHECK_SHA256_AARCH64=68a8133197a50beb8803f8d42f9908d1af1c5540d4bb05fdfca8c1fa47decefc
@@ -21,6 +21,11 @@ if [[ "$(id -u)" -eq 0 ]]; then
 else
   sudo=(sudo -n)
 fi
+
+# Apply available UBI fixes for the trust store and exposed client/parsing tools.
+# The pinned Python base supplies the separately updated certifi bundle.
+"${sudo[@]}" microdnf --setopt=install_weak_deps=0 upgrade -y \
+  ca-certificates curl-minimal libcurl-minimal expat openssh openssh-clients
 
 # curl, gpg, sha256sum, and tar are already present in the base image.
 "${sudo[@]}" microdnf --setopt=install_weak_deps=0 install -y \
