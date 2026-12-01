@@ -16,6 +16,7 @@ FROM almalinux/9-base:${ALMALINUX_VERSION}
 
 # Re-declare args for use in this stage
 ARG PYTHON_VERSION
+ARG XPRA_VERSION=6.5.6-10.r0.el9
 
 USER root
 
@@ -57,17 +58,17 @@ RUN dnf upgrade --refresh -y \
  && dnf makecache \
  && dnf install -y \
       openbox \
-      xpra-6.4.4* \
-      xpra-audio-6.4.4* \
-      xpra-client-6.4.4* \
-      xpra-client-gtk3-6.4.4* \
-      xpra-codecs-6.4.4* \
-      xpra-codecs-nvidia-6.4.4* \
-      xpra-common-6.4.4* \
-      xpra-filesystem-6.4.4* \
+      "xpra-${XPRA_VERSION}" \
+      "xpra-audio-${XPRA_VERSION}" \
+      "xpra-client-${XPRA_VERSION}" \
+      "xpra-client-gtk3-${XPRA_VERSION}" \
+      "xpra-codecs-${XPRA_VERSION}" \
+      "xpra-codecs-nvidia-${XPRA_VERSION}" \
+      "xpra-common-${XPRA_VERSION}" \
+      "xpra-filesystem-${XPRA_VERSION}" \
       xpra-html5 \
-      xpra-server-6.4.4* \
-      xpra-x11-6.4.4* \
+      "xpra-server-${XPRA_VERSION}" \
+      "xpra-x11-${XPRA_VERSION}" \
  && dnf clean all \
  && groupadd pygroup \
  && useradd -m -u 1000 -N -g pygroup pyuser \
