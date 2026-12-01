@@ -22,10 +22,11 @@ else
   sudo=(sudo -n)
 fi
 
-# Apply available UBI fixes for the trust store and exposed client/parsing tools.
-# The pinned Python base supplies the separately updated certifi bundle.
+# Apply available UBI fixes without adding packages absent from the base.
 "${sudo[@]}" microdnf --setopt=install_weak_deps=0 upgrade -y \
-  ca-certificates curl-minimal libcurl-minimal expat openssh openssh-clients
+  ca-certificates curl-minimal libcurl-minimal expat openssh openssh-clients \
+  krb5-libs util-linux util-linux-core libblkid libfdisk libmount libsmartcols libuuid \
+  vim-common vim-enhanced
 
 # curl, gpg, sha256sum, and tar are already present in the base image.
 "${sudo[@]}" microdnf --setopt=install_weak_deps=0 install -y \
