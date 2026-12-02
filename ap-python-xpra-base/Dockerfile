@@ -8,7 +8,7 @@
 ARG ALMALINUX_VERSION=9.8
 ARG PYTHON_VERSION=3.12
 ARG XPRA_VERSION=6.5.6-10.r0.el9
-ARG XPRA_HTML5_CLIENT_VERSION=21-1.r1
+ARG XPRA_HTML5_CLIENT_VERSION=21-1.r0.el9
 
 # ============================================================================
 # Base stage: Minimal runtime dependencies
