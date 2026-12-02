@@ -7,6 +7,8 @@
 # ============================================================================
 ARG ALMALINUX_VERSION=9.8
 ARG PYTHON_VERSION=3.12
+ARG XPRA_VERSION=6.5.6-10.r0.el9
+ARG XPRA_HTML5_CLIENT_VERSION=21-1.r0.el9
 
 # ============================================================================
 # Base stage: Minimal runtime dependencies
@@ -16,7 +18,8 @@ FROM almalinux/9-base:${ALMALINUX_VERSION}
 
 # Re-declare args for use in this stage
 ARG PYTHON_VERSION
-ARG XPRA_VERSION=6.5.6-10.r0.el9
+ARG XPRA_VERSION
+ARG XPRA_HTML5_CLIENT_VERSION
 
 USER root
 
@@ -66,7 +69,7 @@ RUN dnf upgrade --refresh -y \
       "xpra-codecs-nvidia-${XPRA_VERSION}" \
       "xpra-common-${XPRA_VERSION}" \
       "xpra-filesystem-${XPRA_VERSION}" \
-      xpra-html5 \
+      "xpra-html5-${XPRA_HTML5_CLIENT_VERSION}" \
       "xpra-server-${XPRA_VERSION}" \
       "xpra-x11-${XPRA_VERSION}" \
  && dnf clean all \
