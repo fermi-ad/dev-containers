@@ -81,8 +81,6 @@ jobs:
           push: ${{ inputs.push }}
           # publish_tags.sh later points the final tags at these per-platform images.
           tags: ${{ steps.tag.outputs.tag }}
-          cache-from: type=registry,ref=${{ env.REPOSITORY }}:buildcache-${{ matrix.platform }}
-          cache-to: ${{ inputs.push && format('type=registry,ref={0}:buildcache-{1},mode=max', env.REPOSITORY, matrix.platform) || '' }}
 
       # A single-platform image has nothing to wait for, so apply its tags here
       # instead of starting the publish job.
